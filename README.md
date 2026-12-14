@@ -18,7 +18,7 @@ Copy `.env.example` to `.env` for local configuration. The contact function runs
 
 1. Import the repository into Vercel and use the repository root as the project root.
 2. Configure the environment variables below in Vercel project settings for the relevant environments.
-3. Deploy the static Astro output and Node function together. `vercel.json` selects the Node runtime for `api/contact.ts`.
+3. Deploy the static Astro output and Node function together. Vercel automatically uses its Node.js runtime for `api/contact.ts`; `package.json` pins the Node.js major version to 22.x.
 4. Set `SITE_URL` and `ALLOWED_ORIGIN` to the real production origin. No canonical host is invented when `SITE_URL` is blank.
 5. The contact function requires a persistent Upstash Redis REST database for per-IP limits: configure `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. It allows five requests per IP per hour. This is an external managed dependency; choose a plan knowingly and configure it before enabling enquiries.
 6. Configure SMTP per the provider's TLS settings: commonly port 465 with `SMTP_SECURE=true`, or port 587 with `SMTP_SECURE=false` and enforced STARTTLS. Certificate checks remain enabled. `MAIL_FROM` must be authorized by the provider; `CONTACT_TO` is the fixed recipient. Visitor email is used only as Reply-To.

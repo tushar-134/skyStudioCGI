@@ -1,7 +1,7 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node';
 import { createHash } from 'node:crypto';
-import { sendEnquiry } from '../src/lib/mailer';
-import { validateContactForm } from '../src/lib/validation';
+import { sendEnquiry } from '../src/lib/mailer.js';
+import { validateContactForm } from '../src/lib/validation.js';
 
 type Send = typeof sendEnquiry;
 type Env = NodeJS.ProcessEnv;

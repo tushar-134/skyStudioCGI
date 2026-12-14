@@ -124,10 +124,15 @@
         window.clearTimeout(timer);
       }
 
-      const data = (await response.json()) as {
-        error?: string;
-        fields?: Record<string, string>;
-      };
+      const responseBody = await response.text();
+      let data: { error?: string; fields?: Record<string, string> };
+      try {
+        data = responseBody ? JSON.parse(responseBody) : {};
+      } catch {
+        throw new Error(
+          'The enquiry service returned an unexpected response. Please try again later.',
+        );
+      }
 
       if (!response.ok) {
         if (data.fields) {

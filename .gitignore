@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.astro/
+.chrome-verify*/
+.video-check/
+_video-inspect/
+gallery-check.png
+verify-work.png
+sky-studio-cgi.zip
+lunar-light/
+.env
+.env*
+.env.local
+!.env.example

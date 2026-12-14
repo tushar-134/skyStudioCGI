@@ -1,0 +1,138 @@
+<section class="film-gallery section-pad" aria-labelledby="film-gallery-heading">
+  <header class="film-gallery-head" data-reveal>
+    <div>
+      <p class="eyebrow">Moving image</p>
+      <h2 id="film-gallery-heading">
+        Architecture in <em>motion.</em>
+      </h2>
+    </div>
+    <p>Light moves. Materials breathe. Short CGI sequences from the studio’s visual work.</p>
+  </header>
+  <div class="film-grid">
+    <figure class="film-card" data-3d>
+      <video
+        id="film-exterior"
+        muted
+        loop
+        playsinline
+        preload="none"
+        poster="/images/residential-exterior-film-poster.webp"
+        width="720"
+        height="900"
+        aria-label="Residential exterior CGI film"
+      >
+        <source src="/videos/residential-exterior-film.mp4" type="video/mp4" />
+        Your browser does not support embedded video.
+      </video>
+      <figcaption>
+        <span>Exterior · Residence</span>
+        <button
+          class="film-toggle"
+          type="button"
+          aria-controls="film-exterior"
+          aria-label="Play exterior residence film"
+        >
+          Play preview ↗
+        </button>
+      </figcaption>
+    </figure>
+    <figure class="film-card" data-3d>
+      <video
+        id="film-interior"
+        muted
+        loop
+        playsinline
+        preload="none"
+        poster="/images/residential-interior-film-poster.webp"
+        width="720"
+        height="900"
+        aria-label="Residential bedroom CGI film"
+      >
+        <source src="/videos/residential-interior-film.mp4" type="video/mp4" />
+        Your browser does not support embedded video.
+      </video>
+      <figcaption>
+        <span>Interior · Bedroom</span>
+        <button
+          class="film-toggle"
+          type="button"
+          aria-controls="film-interior"
+          aria-label="Play bedroom film"
+        >
+          Play preview ↗
+        </button>
+      </figcaption>
+    </figure>
+    <figure class="film-card" data-3d>
+      <video
+        id="film-reception"
+        muted
+        loop
+        playsinline
+        preload="none"
+        poster="/images/sky-studio-visualization-poster.webp"
+        width="720"
+        height="900"
+        aria-label="Reception and banquet hall CGI film"
+        data-manual-play
+      >
+        <source src="/videos/sky-studio-visualization.mp4" type="video/mp4" />
+        Your browser does not support embedded video.
+      </video>
+      <figcaption>
+        <span>Interior · Reception &amp; banquet</span>
+        <button
+          class="film-toggle"
+          type="button"
+          aria-controls="film-reception"
+          aria-label="Play reception and banquet film"
+        >
+          Play preview ↗
+        </button>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<script>
+  const videos = [...document.querySelectorAll<HTMLVideoElement>('.film-card video')];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  videos.forEach((video) => {
+    const button = document.querySelector<HTMLButtonElement>(`[aria-controls="${video.id}"]`);
+    const updateButton = () => {
+      if (!button) return;
+      button.textContent = video.paused ? 'Play preview ↗' : 'Pause preview Ⅱ';
+      button.setAttribute(
+        'aria-label',
+        `${video.paused ? 'Play' : 'Pause'} ${video.getAttribute('aria-label') || 'film'}`,
+      );
+    };
+    video.addEventListener('play', updateButton);
+    video.addEventListener('pause', updateButton);
+    button?.addEventListener('click', () => {
+      if (video.paused) void video.play().then(updateButton).catch(updateButton);
+      else video.pause();
+    });
+  });
+
+  if (!reducedMotion && 'IntersectionObserver' in window) {
+    const playbackObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target as HTMLVideoElement;
+          // This portrait clip contains a landscape sequence with encoded black bars.
+          // Keep its approved poster visible until a visitor chooses to play it.
+          if (entry.isIntersecting) {
+            if (!video.hasAttribute('data-manual-play')) {
+              void video.play().catch(() => undefined);
+            }
+          } else {
+            video.pause();
+          }
+        });
+      },
+      { threshold: 0.2 },
+    );
+    videos.forEach((video) => playbackObserver.observe(video));
+  }
+</script>

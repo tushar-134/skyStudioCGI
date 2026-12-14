@@ -1,0 +1,20 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+}
+import { siteConfig } from '../data/siteConfig';
+const { title, description, ogImage } = Astro.props;
+const siteUrl = Astro.site?.toString() || siteConfig.siteUrl;
+const canonicalUrl = siteUrl ? new URL(Astro.url.pathname, siteUrl).href : undefined;
+---
+
+<title>{title} | Sky Studio CGI</title>
+<meta name="description" content={description} />
+{canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+{canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+{canonicalUrl && ogImage && <meta property="og:image" content={new URL(ogImage, siteUrl).href} />}
+<meta name="twitter:card" content="summary_large_image" />

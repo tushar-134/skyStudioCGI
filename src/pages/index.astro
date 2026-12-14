@@ -1,0 +1,157 @@
+---
+import Base from '../layouts/Base.astro';
+import Gallery from '../components/Gallery.astro';
+import FilmGallery from '../components/FilmGallery.astro';
+import { projects } from '../data/projects';
+
+const padCount = (value: number) => String(value).padStart(2, '0');
+const firstCategory = projects[0].category === 'exterior' ? 'Exterior' : 'Interior';
+---
+
+<Base
+  title="Architecture, brought into focus"
+  description="Architectural CGI exploring space, material and light."
+>
+  <main id="main-content">
+    <section class="scene scene-home" aria-label="Sky Studio CGI">
+      <div class="scene-stick">
+        <div class="scene-glow"></div>
+        <div class="scene-top">
+          <p class="eyebrow">SELECTED WORK / IN 3D</p>
+          <p class="eyebrow">SKY STUDIO CGI</p>
+        </div>
+        <canvas class="dust" aria-hidden="true"></canvas>
+        <div class="scene-intro">
+          <p class="eyebrow">SKY STUDIO CGI / ARCHITECTURAL VISUALIZATION</p>
+          <h1 class="split">
+            <span>Architecture,</span>
+            <br />
+            <span>brought</span> <span>into</span>
+            <br />
+            <span>
+              <em>focus.</em>
+            </span>
+          </h1>
+          <p>Architectural CGI exploring space, material and light.</p>
+        </div>
+        <div class="scene-stage">
+          <div class="floor"></div>
+          <div class="ring">
+            {projects.map((project, index) => {
+              const categoryLabel = project.category === 'exterior' ? 'Exterior' : 'Interior';
+              return (
+                <a
+                  class="panel"
+                  href={`/work/${project.slug}`}
+                  data-title={project.title}
+                  data-meta={`${categoryLabel} CGI`}
+                >
+                  <img
+                    src={project.heroImage}
+                    alt={project.heroImageAlt}
+                    width={project.heroWidth}
+                    height={project.heroHeight}
+                    loading={index === 0 ? 'eager' : 'lazy'}
+                  />
+                </a>
+              );
+            })}
+          </div>
+        </div>
+        <div class="scene-cap">
+          <h2>{projects[0].title}</h2>
+          <p>{firstCategory} CGI</p>
+        </div>
+        <div class="scene-count">
+          <span class="scene-num">01 / {padCount(projects.length)}</span>
+          <span class="scene-bar">
+            <i></i>
+          </span>
+        </div>
+        <div class="scene-hint">SCROLL ↓</div>
+      </div>
+    </section>
+
+    <section class="marquee" aria-hidden="true">
+      <div class="mq">
+        <span>SPACE · MATERIAL · LIGHT · FORM · CONTEXT · ATMOSPHERE · </span>
+        <span>SPACE · MATERIAL · LIGHT · FORM · CONTEXT · ATMOSPHERE · </span>
+      </div>
+    </section>
+
+    <section class="work-section section-pad">
+      <div class="section-heading" data-reveal>
+        <div>
+          <p class="eyebrow">01 / THE PORTFOLIO</p>
+          <h2>
+            Spaces with
+            <br />
+            <em>a point of view.</em>
+          </h2>
+        </div>
+        <p>
+          From the first impression of a facade
+          <br />
+          to the quiet detail of an interior.
+        </p>
+      </div>
+      <Gallery limit={3} />
+      <a href="/work" class="text-link all-work">
+        View all selected work <span aria-hidden="true">↗</span>
+      </a>
+    </section>
+
+    <FilmGallery />
+
+    <section class="studio-band section-pad" data-reveal data-3d>
+      <p class="eyebrow">02 / THE STUDIO</p>
+      <div>
+        <h2>
+          A feeling of place.
+          <br />
+          Before it's a place.
+        </h2>
+        <p>
+          Based in Jaipur, India, Sky Studio CGI presents architectural spaces through carefully
+          composed visualization, from contemporary exterior facades to detailed interiors.
+        </p>
+        <a class="text-link" href="/studio">
+          Inside the studio <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="categories section-pad" data-reveal>
+      <p class="eyebrow">03 / VISUAL EXPLORATIONS</p>
+      <a data-3d class="cat" href="/work?category=exterior">
+        <span>01</span>
+        <h2>Exterior CGI</h2>
+        <span>Form, facade &amp; context</span>
+        <b aria-hidden="true">↗</b>
+      </a>
+      <a data-3d class="cat" href="/work?category=interior">
+        <span>02</span>
+        <h2>Interior CGI</h2>
+        <span>Atmosphere, material &amp; detail</span>
+        <b aria-hidden="true">↗</b>
+      </a>
+      <div class="categories-foot">
+        <a class="text-link" href="/services">
+          Explore all services <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="contact-cta section-pad" data-reveal data-3d data-zoom>
+      <p class="eyebrow">HAVE A SPACE IN MIND?</p>
+      <h2>
+        Let's bring it
+        <br />
+        <em>into focus.</em>
+      </h2>
+      <a class="button" href="/contact">
+        Discuss a project <span aria-hidden="true">↗</span>
+      </a>
+    </section>
+  </main>
+</Base>

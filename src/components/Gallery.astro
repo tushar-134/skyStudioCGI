@@ -1,0 +1,69 @@
+---
+import { projects } from '../data/projects';
+
+interface Props {
+  filter?: boolean;
+  limit?: number;
+}
+const { filter = false, limit } = Astro.props;
+const visibleProjects = typeof limit === 'number' ? projects.slice(0, limit) : projects;
+const exteriorCount = projects.filter((project) => project.category === 'exterior').length;
+const interiorCount = projects.filter((project) => project.category === 'interior').length;
+const padCount = (value: number) => String(value).padStart(2, '0');
+---
+
+{filter && (
+  <div class="filters" role="group" aria-label="Filter projects">
+    <button type="button" aria-pressed="true" data-filter="all">
+      All work <sup>{padCount(projects.length)}</sup>
+    </button>
+    <button type="button" aria-pressed="false" data-filter="exterior">
+      Exterior <sup>{padCount(exteriorCount)}</sup>
+    </button>
+    <button type="button" aria-pressed="false" data-filter="interior">
+      Interior <sup>{padCount(interiorCount)}</sup>
+    </button>
+  </div>
+)}
+<div class="project-grid">
+  {visibleProjects.map((project, index) => {
+    const categoryLabel = project.category === 'exterior' ? 'Exterior' : 'Interior';
+    return (
+      <article data-3d class={`project project-${index}`} data-category={project.category}>
+        <a class="project-photo" href={`/work/${project.slug}`}>
+          <img
+            src={project.heroImage}
+            alt={project.heroImageAlt}
+            width={project.heroWidth}
+            height={project.heroHeight}
+            loading="lazy"
+          />
+          <span class="photo-arrow" aria-hidden="true">
+            ↗
+          </span>
+        </a>
+        <div class="project-caption">
+          <div>
+            <span class="eyebrow">
+              {padCount(index + 1)} / {categoryLabel} CGI
+            </span>
+            <h3>
+              <a href={`/work/${project.slug}`}>{project.title}</a>
+            </h3>
+          </div>
+          <button
+            type="button"
+            class="zoom"
+            data-lightbox={project.heroImage}
+            data-alt={project.heroImageAlt}
+            data-title={project.title}
+            aria-label={`Enlarge ${project.title}`}
+          >
+            ⤢
+          </button>
+        </div>
+      </article>
+    );
+  })}
+</div>
+<p class="filter-status sr-only" aria-live="polite"></p>

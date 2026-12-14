@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Gallery from '../components/Gallery.astro';
+import FilmGallery from '../components/FilmGallery.astro';
+---
+
+<Base title="Selected work" description="Selected architectural CGI projects by Sky Studio CGI.">
+  <main id="main-content">
+    <section class="page-intro section-pad" data-reveal>
+      <p class="eyebrow">THE PORTFOLIO</p>
+      <h1>
+        Selected <em>work.</em>
+      </h1>
+      <p>Architectural CGI, seen through light, texture and proportion.</p>
+    </section>
+    <section class="section-pad gallery-page" aria-label="Selected projects">
+      <Gallery filter />
+    </section>
+    <FilmGallery />
+    <section class="small-cta section-pad" data-reveal>
+      <h2>
+        Your next space,
+        <br />a new perspective.
+      </h2>
+      <a class="button dark" href="/contact">
+        Discuss a project <span aria-hidden="true">↗</span>
+      </a>
+    </section>
+  </main>
+</Base>

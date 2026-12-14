@@ -1,0 +1,33 @@
+---
+const pathname = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <a class="brand" href="/" aria-label="Sky Studio CGI home">
+    <img src="/images/logo-original.jpg" alt="" width="40" height="40" />
+    <span>
+      SKY STUDIO <small>CGI</small>
+    </span>
+  </a>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation">
+    Menu <span aria-hidden="true">+</span>
+  </button>
+  <nav id="navigation" aria-label="Main navigation">
+    <a href="/work" aria-current={pathname.startsWith('/work') ? 'page' : undefined}>
+      Selected work
+    </a>
+    <a href="/services" aria-current={pathname.startsWith('/services') ? 'page' : undefined}>
+      Services
+    </a>
+    <a href="/studio" aria-current={pathname.startsWith('/studio') ? 'page' : undefined}>
+      Studio
+    </a>
+    <a
+      class="nav-cta"
+      href="/contact"
+      aria-current={pathname.startsWith('/contact') ? 'page' : undefined}
+    >
+      Start a conversation <span aria-hidden="true">↗</span>
+    </a>
+  </nav>
+</header>

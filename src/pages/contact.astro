@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { siteConfig } from '../data/siteConfig';
+---
+
+<Base
+  title="Discuss a project"
+  description="Get in touch with Sky Studio CGI to discuss your architectural visualization project."
+>
+  <main id="main-content">
+    <section class="contact-layout section-pad">
+      <div class="contact-intro" data-reveal>
+        <p class="eyebrow">PROJECT ENQUIRIES</p>
+        <h1>
+          Let's start
+          <br />
+          <em>with an idea.</em>
+        </h1>
+        <p>Tell us about the space you want to bring into focus.</p>
+        <a
+          class="text-link"
+          href={siteConfig.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Find us on Instagram <span aria-hidden="true">↗</span>
+        </a>
+        {siteConfig.contactEmail && (
+          <p style="margin-top: 18px;">
+            <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>
+          </p>
+        )}
+        <img class="contact-mark" src="/images/logo-original.jpg" alt="" width="120" height="120" />
+      </div>
+      <div data-reveal data-3d class="form-wrap">
+        <ContactForm />
+      </div>
+    </section>
+  </main>
+</Base>

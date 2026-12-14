@@ -1,0 +1,58 @@
+---
+import SEO from '../components/SEO.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SkipLink from '../components/SkipLink.astro';
+import Lightbox from '../components/Lightbox.astro';
+import '../styles/royal-site.css';
+import '../styles/royal-motion.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+}
+const {
+  title,
+  description = 'Architectural CGI exploring space, material and light.',
+  ogImage,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1226" />
+    <link rel="icon" href="/images/logo-original.jpg" />
+    <SEO title={title} description={description} ogImage={ogImage} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Organization',
+        name: 'Sky Studio CGI',
+        sameAs: ['https://www.instagram.com/skystudiocgi/'],
+        ...(Astro.site ? { url: Astro.site.toString() } : {}),
+      })}
+    />
+  </head>
+  <body>
+    <div class="progress">
+      <i></i>
+    </div>
+    <SkipLink />
+    <Header />
+    <slot />
+    <Footer />
+    <Lightbox />
+    <script>
+      import { initRoyalApp } from '../scripts/royal-app';
+      import { initRoyalMotion } from '../scripts/royal-motion';
+
+      initRoyalApp();
+      initRoyalMotion();
+    </script>
+  </body>
+</html>
